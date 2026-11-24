@@ -1,21 +1,58 @@
 <header class="home-header">
     <div class="home-shell home-header-inner">
-        <a class="home-brand" href="{{ path('app_publico_home') }}" aria-label="PeluCan, inicio">
+        <a class="home-brand" href="{{ path('app_publico_home') }}" aria-label="PAWS, Peluquería Canina, inicio">
             {{ include('publico/components/_paw.html.twig', {class: 'home-brand-mark'}) }}
-            <span>PeluCan</span>
+            <span class="home-brand-copy">
+                <span>PAWS</span>
+                <span class="home-brand-caption">Peluquería Canina</span>
+            </span>
         </a>
         <nav class="home-nav" aria-label="Navegación principal">
-            <a class="is-current" href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#nosotros">Sobre nosotros</a><a href="#contacto">Contacto</a>
+            <a {% if app.request.attributes.get('_route') == 'app_publico_home' %}class="is-current" href="#inicio"{% else %}href="{{ path('app_publico_home') }}#inicio"{% endif %}>Inicio</a>
+            <a {% if app.request.attributes.get('_route') == 'app_publico_servicios' %}class="is-current" aria-current="page"{% endif %} href="{{ path('app_publico_servicios') }}">Servicios</a>
+            <a href="{{ path('app_publico_home') }}#nosotros">Sobre nosotros</a><a href="{{ path('app_publico_home') }}#contacto">Contacto</a>
         </nav>
         <div class="home-header-actions">
-            <a class="home-button home-button--quiet" href="{{ path('app_login') }}">Iniciar sesión</a>
-            <a class="home-button home-button--primary" href="{{ path('app_register') }}">Registrarme</a>
+            {% if app.user %}
+                {% set account_name = (app.user.nombre ~ ' ' ~ app.user.apellido)|trim %}
+                <details class="home-account-menu">
+                    <summary aria-label="Abrir menú de {{ account_name }}">
+                        <span class="home-account-avatar" role="img" aria-label="Avatar de {{ account_name }}">{{ app.user.nombre|slice(0, 1)|upper }}{{ app.user.apellido|slice(0, 1)|upper }}</span>
+                        <span class="home-account-name">{{ account_name }}</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="home-account-dropdown">
+                        {% if 'ROLE_CLIENTE' in app.user.roles %}
+                            <a href="{{ path('app_portal_cliente_perfil') }}">Mi perfil</a>
+                            <a href="{{ path('app_portal_cliente_citas') }}">Mis citas</a>
+                            <a href="{{ path('app_portal_cliente_mascotas') }}">Mis mascotas</a>
+                        {% elseif 'ROLE_ADMIN' in app.user.roles %}
+                            <a href="{{ path('admin_dashboard') }}">Panel de administración</a>
+                        {% endif %}
+                        <a class="home-account-logout" href="{{ logout_path() }}">Cerrar sesión</a>
+                    </div>
+                </details>
+            {% else %}
+                <a class="home-button home-button--quiet" href="{{ path('app_login') }}">Iniciar sesión</a>
+                <a class="home-button home-button--primary" href="{{ path('app_register') }}">Registrarme</a>
+            {% endif %}
         </div>
         <details class="home-mobile-menu">
             <summary aria-label="Abrir menú de navegación"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
             <nav aria-label="Navegación móvil">
-                <a href="#inicio">Inicio</a><a href="#servicios">Servicios</a><a href="#nosotros">Sobre nosotros</a><a href="#contacto">Contacto</a>
-                <a href="{{ path('app_login') }}">Iniciar sesión</a><a href="{{ path('app_register') }}">Registrarme</a>
+                <a href="{{ path('app_publico_home') }}#inicio">Inicio</a><a href="{{ path('app_publico_servicios') }}">Servicios</a><a href="{{ path('app_publico_home') }}#nosotros">Sobre nosotros</a><a href="{{ path('app_publico_home') }}#contacto">Contacto</a>
+                {% if app.user %}
+                    {% set account_name = (app.user.nombre ~ ' ' ~ app.user.apellido)|trim %}
+                    <span class="home-mobile-account"><span class="home-account-avatar" role="img" aria-label="Avatar de {{ account_name }}">{{ app.user.nombre|slice(0, 1)|upper }}{{ app.user.apellido|slice(0, 1)|upper }}</span><span>{{ account_name }}</span></span>
+                    {% if 'ROLE_CLIENTE' in app.user.roles %}
+                        <a href="{{ path('app_portal_cliente_perfil') }}">Mi perfil</a><a href="{{ path('app_portal_cliente_citas') }}">Mis citas</a><a href="{{ path('app_portal_cliente_mascotas') }}">Mis mascotas</a>
+                    {% elseif 'ROLE_ADMIN' in app.user.roles %}
+                        <a href="{{ path('admin_dashboard') }}">Panel de administración</a>
+                    {% endif %}
+                    <a class="home-mobile-logout" href="{{ logout_path() }}">Cerrar sesión</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}">Iniciar sesión</a><a href="{{ path('app_register') }}">Registrarme</a>
+                {% endif %}
             </nav>
         </details>
     </div>

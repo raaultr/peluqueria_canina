@@ -1,0 +1,6 @@
+<form class="inline-flex" method="post" action="{{ path('app_servicio_delete', {id: servicio.id}) }}" onsubmit="return confirm('¿Quieres eliminar este servicio? Esta acción no se puede deshacer.');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ servicio.id) }}">
+    <button type="submit" aria-label="Eliminar {{ servicio.nombre }}" title="Eliminar servicio" class="grid h-11 w-11 place-items-center rounded-(--radius-control) bg-(--color-danger-soft) text-(--color-danger) transition hover:bg-(--color-danger) hover:text-white">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg>
+    </button>
+</form>

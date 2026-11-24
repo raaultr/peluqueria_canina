@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    {% include 'publico/components/_navbar.html.twig' %}
+    <div class="min-h-screen bg-(--color-page)">
+        <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-9">
+            <div class="mb-6">
+                <a href="{{ path('app_publico_home') }}" class="inline-flex min-h-11 items-center text-sm font-medium text-(--color-brand) hover:text-(--color-brand-hover)">← Volver a PAWS</a>
+                <h1 class="mt-3 text-2xl font-bold text-(--color-text-primary) sm:text-3xl">{% block portal_title %}{% endblock %}</h1>
+                <p class="mt-1 text-sm text-(--color-text-secondary)">{% block portal_description %}{% endblock %}</p>
+            </div>
+
+            {% block portal_content %}{% endblock %}
+        </main>
+    </div>
+{% endblock %}

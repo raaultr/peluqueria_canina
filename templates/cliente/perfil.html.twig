@@ -1,0 +1,23 @@
+{% extends 'cliente/layout.html.twig' %}
+
+{% block title %}Mi perfil | PAWS{% endblock %}
+{% block portal_title %}Mi perfil{% endblock %}
+{% block portal_description %}Consulta tus datos de contacto y la información de tu cuenta.{% endblock %}
+
+{% block portal_content %}
+    {% set nombreCompleto = (cliente.nombre ~ ' ' ~ cliente.apellido)|trim %}
+    <section class="overflow-hidden rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) shadow-(--shadow-panel)">
+        <div class="flex items-center gap-4 border-b border-(--color-border) px-5 py-6 sm:px-7">
+            <span class="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-(--color-brand-soft) text-xl font-bold text-(--color-brand)" role="img" aria-label="Avatar de {{ nombreCompleto }}">{{ cliente.nombre|slice(0, 1)|upper }}{{ cliente.apellido|slice(0, 1)|upper }}</span>
+            <div class="min-w-0"><h2 class="truncate text-xl font-bold text-(--color-text-primary)">{{ nombreCompleto }}</h2><p class="mt-1 truncate text-sm text-(--color-text-secondary)">{{ cliente.email }}</p></div>
+        </div>
+        <dl class="grid gap-x-8 sm:grid-cols-2">
+            <div class="border-b border-(--color-border) px-5 py-4 sm:px-7"><dt class="text-xs font-medium text-(--color-text-muted)">Nombre</dt><dd class="mt-1 font-medium text-(--color-text-primary)">{{ cliente.nombre }}</dd></div>
+            <div class="border-b border-(--color-border) px-5 py-4 sm:px-7"><dt class="text-xs font-medium text-(--color-text-muted)">Apellidos</dt><dd class="mt-1 font-medium text-(--color-text-primary)">{{ cliente.apellido }}</dd></div>
+            <div class="border-b border-(--color-border) px-5 py-4 sm:px-7"><dt class="text-xs font-medium text-(--color-text-muted)">Correo electrónico</dt><dd class="mt-1 break-all font-medium text-(--color-text-primary)">{{ cliente.email }}</dd></div>
+            <div class="border-b border-(--color-border) px-5 py-4 sm:px-7"><dt class="text-xs font-medium text-(--color-text-muted)">Teléfono</dt><dd class="mt-1 break-words font-medium text-(--color-text-primary)">{{ cliente.telefono }}</dd></div>
+            <div class="px-5 py-4 sm:col-span-2 sm:px-7"><dt class="text-xs font-medium text-(--color-text-muted)">Dirección</dt><dd class="mt-1 break-words whitespace-pre-line font-medium text-(--color-text-primary)">{{ cliente.direccion ?: 'Sin dirección registrada' }}</dd></div>
+        </dl>
+        <div class="border-t border-(--color-border) px-5 py-4 sm:px-7"><a href="{{ path('app_publico_servicios') }}" class="inline-flex min-h-11 items-center text-sm font-semibold text-(--color-brand) hover:text-(--color-brand-hover)">Explorar servicios <span aria-hidden="true">→</span></a></div>
+    </section>
+{% endblock %}

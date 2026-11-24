@@ -39,7 +39,7 @@ final class ServicioController extends AbstractController
 
         return $this->renderIndex($servicioRepository, [
             'title' => 'Nuevo servicio',
-            'description' => 'Añade un servicio al catálogo de PeluCan.',
+            'description' => 'Añade un servicio al catálogo de PAWS.',
             'form' => $form->createView(),
         ]);
     }
@@ -62,6 +62,35 @@ final class ServicioController extends AbstractController
             'description' => 'Actualiza la información de este servicio.',
             'form' => $form->createView(),
         ]);
+    }
+
+    #[Route('/{id}', name: 'app_servicio_delete', methods: ['POST'])]
+    public function delete(Request $request, Servicio $servicio, EntityManagerInterface $entityManager): Response
+    {
+        if (!$this->isCsrfTokenValid('delete'.$servicio->getId(), $request->getPayload()->getString('_token'))) {
+            $this->addFlash('error', 'No se pudo validar la acción. Vuelve a intentarlo.');
+
+            return $this->redirectToRoute('app_servicio_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        if (!$servicio->getCitaServicios()->isEmpty()) {
+            $this->addFlash('error', sprintf(
+                'No se puede eliminar «%s» porque está asociado a citas. Puedes desactivarlo para retirarlo del catálogo.',
+                $servicio->getNombre(),
+            ));
+
+            return $this->redirectToRoute('app_servicio_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        foreach ($servicio->getServicioTarifas() as $tarifa) {
+            $entityManager->remove($tarifa);
+        }
+
+        $entityManager->remove($servicio);
+        $entityManager->flush();
+        $this->addFlash('success', sprintf('Se ha eliminado «%s».', $servicio->getNombre()));
+
+        return $this->redirectToRoute('app_servicio_index', [], Response::HTTP_SEE_OTHER);
     }
 
     private function renderIndex(ServicioRepository $servicioRepository, ?array $modal = null): Response

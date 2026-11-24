@@ -1,0 +1,66 @@
+{% extends 'cliente/layout.html.twig' %}
+
+{% block title %}Reservar cita | PAWS{% endblock %}
+{% block portal_title %}Solicitar cita{% endblock %}
+{% block portal_description %}Elige la mascota, el servicio y la fecha que prefieres. El equipo de PAWS confirmará la reserva.{% endblock %}
+
+{% block portal_content %}
+    <section aria-labelledby="booking-form-title" class="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-(--color-border) bg-(--color-surface) shadow-lg shadow-slate-900/5">
+        {% if not tieneMascotas %}
+            <div class="grid justify-items-center px-6 py-12 text-center sm:px-10">
+                <span class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-(--color-brand-soft) text-(--color-brand)">
+                    {{ include('publico/components/_paw.html.twig', {class: 'h-7 w-7'}) }}
+                </span>
+                <h2 id="booking-form-title" class="text-lg font-bold text-(--color-text-primary)">Necesitamos una mascota asociada a tu cuenta</h2>
+                <p class="mt-2 max-w-md text-sm leading-6 text-(--color-text-secondary)">Contacta con PAWS para añadirla antes de solicitar una cita.</p>
+                <a href="{{ path('app_portal_cliente_perfil') }}" class="mt-5 inline-flex min-h-11 items-center rounded-(--radius-control) bg-(--color-brand) px-5 text-sm font-semibold text-white transition hover:bg-(--color-brand-hover)">Volver a mi perfil</a>
+            </div>
+        {% elseif not tieneServicios %}
+            <div class="grid justify-items-center px-6 py-12 text-center sm:px-10">
+                <span class="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-(--color-brand-soft) text-(--color-brand)">
+                    <svg aria-hidden="true" class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>
+                </span>
+                <h2 id="booking-form-title" class="text-lg font-bold text-(--color-text-primary)">No hay servicios disponibles en este momento</h2>
+                <p class="mt-2 max-w-md text-sm leading-6 text-(--color-text-secondary)">Vuelve a intentarlo más tarde o contacta con PAWS.</p>
+            </div>
+        {% else %}
+            <div class="border-b border-(--color-border) bg-linear-to-br from-blue-50 to-white px-5 py-5 sm:px-8 sm:py-6">
+                <div class="flex items-center gap-4">
+                    <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-(--color-brand) shadow-sm ring-1 ring-blue-100">
+                        {{ include('publico/components/_paw.html.twig', {class: 'h-6 w-6'}) }}
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold uppercase tracking-[0.12em] text-(--color-brand)">Reserva online</p>
+                        <h2 id="booking-form-title" class="mt-1 text-lg font-bold text-(--color-text-primary) sm:text-xl">Cuéntanos qué necesita tu mascota</h2>
+                        <p class="mt-1 text-sm leading-5 text-(--color-text-secondary)">Completa los datos para enviar tu solicitud al equipo de PAWS.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-8">
+                {{ form_start(form, {attr: {class: 'grid gap-5'}}) }}
+                    {{ form_errors(form) }}
+                    <div class="grid gap-x-5 gap-y-5 sm:grid-cols-2">
+                        {{ form_row(form.mascota, {row_attr: {class: 'grid min-w-0 gap-2'}, label_attr: {class: 'text-sm font-semibold text-(--color-text-primary)'}, attr: {class: 'min-h-12 w-full rounded-xl border border-(--color-border) bg-white px-3.5 text-sm text-(--color-text-primary) outline-none transition focus:border-(--color-brand) focus:ring-4 focus:ring-(--focus-ring)/20'}}) }}
+                        {{ form_row(form.servicio, {row_attr: {class: 'grid min-w-0 gap-2'}, label_attr: {class: 'text-sm font-semibold text-(--color-text-primary)'}, attr: {class: 'min-h-12 w-full rounded-xl border border-(--color-border) bg-white px-3.5 text-sm text-(--color-text-primary) outline-none transition focus:border-(--color-brand) focus:ring-4 focus:ring-(--focus-ring)/20'}}) }}
+                        {{ form_row(form.inicio, {row_attr: {class: 'grid min-w-0 gap-2 sm:col-span-2'}, label_attr: {class: 'text-sm font-semibold text-(--color-text-primary)'}, attr: {class: 'min-h-12 w-full rounded-xl border border-(--color-border) bg-white px-3.5 text-sm text-(--color-text-primary) outline-none transition focus:border-(--color-brand) focus:ring-4 focus:ring-(--focus-ring)/20'}}) }}
+                        {{ form_row(form.notas, {row_attr: {class: 'grid min-w-0 gap-2 sm:col-span-2'}, label_attr: {class: 'text-sm font-semibold text-(--color-text-primary)'}, attr: {class: 'w-full rounded-xl border border-(--color-border) bg-white px-3.5 py-3 text-sm leading-6 text-(--color-text-primary) outline-none transition placeholder:text-(--color-text-muted) focus:border-(--color-brand) focus:ring-4 focus:ring-(--focus-ring)/20'}}) }}
+                    </div>
+
+                    <div class="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3.5">
+                        <svg aria-hidden="true" class="mt-0.5 h-5 w-5 shrink-0 text-(--color-brand)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+                        <p class="text-xs leading-5 text-(--color-text-secondary)">La solicitud quedará pendiente. El equipo de PAWS confirmará la disponibilidad de la fecha elegida.</p>
+                    </div>
+
+                    <div class="flex flex-col-reverse gap-3 border-t border-(--color-border) pt-5 sm:flex-row sm:justify-end">
+                        <a href="{{ path('app_portal_cliente_citas') }}" class="inline-flex min-h-11 items-center justify-center rounded-xl border border-(--color-border) px-5 text-sm font-semibold text-(--color-text-secondary) transition hover:bg-(--color-surface-muted)">Cancelar</a>
+                        <button type="submit" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-(--button-primary-background) px-5 text-sm font-semibold text-(--button-primary-text) shadow-sm transition hover:bg-(--button-primary-hover) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring)">
+                            Enviar solicitud
+                            <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                        </button>
+                    </div>
+                {{ form_end(form) }}
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

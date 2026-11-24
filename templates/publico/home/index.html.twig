@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}PeluCan | Peluquería canina profesional{% endblock %}
+{% block title %}PAWS | Peluquería canina profesional{% endblock %}
 
 {% block stylesheets %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,10 +18,10 @@
                 <div class="home-hero-copy">
                     <p class="home-eyebrow">{{ include('publico/components/_paw.html.twig', {class: 'home-eyebrow-paw'}) }}Peluquería Canina Profesional</p>
                     <h1 id="home-hero-title">Porque ellos también<br class="home-desktop-break"> merecen <span class="home-highlight">lo mejor<svg aria-hidden="true" viewBox="0 0 190 20" preserveAspectRatio="none"><path d="M5 15C49 2 128 1 184 12"/></svg></span></h1>
-                    <p class="home-hero-description">En PeluCan cuidamos, mimamos y embellecemos a tu mascota con el cariño que se merece.</p>
+                    <p class="home-hero-description">En PAWS cuidamos, mimamos y embellecemos a tu mascota con el cariño que se merece.</p>
                     <div class="home-hero-actions">
-                        <a class="home-button home-button--primary" href="{{ path('app_login') }}">Agendar cita <span aria-hidden="true">→</span></a>
-                        <a class="home-button home-button--outline" href="#servicios">Conoce nuestros servicios</a>
+                        <a class="home-button home-button--primary" href="{{ path('app_portal_cliente_reserva') }}">Agendar cita <span aria-hidden="true">→</span></a>
+                        <a class="home-button home-button--outline" href="{{ path('app_publico_servicios') }}">Conoce nuestros servicios</a>
                     </div>
                 </div>
                 <div class="home-hero-art" aria-label="Golden retriever listo para su sesión de peluquería">
@@ -33,7 +33,7 @@
             </div>
         </section>
 
-        <section class="home-metrics" id="resultados" aria-label="PeluCan en cifras">
+        <section class="home-metrics" id="resultados" aria-label="PAWS en cifras">
             <div class="home-shell home-metrics-grid">
                 <article class="home-metric"><span class="home-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16l-1.5 10h-13L4 10Zm3 0a5 5 0 0 1 10 0M3 14h18"/></svg></span><strong>+12.000</strong><span>Baños y cortes realizados</span></article>
                 <article class="home-metric"><span class="home-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></span><strong>99,4%</strong><span>Familias satisfechas</span></article>
@@ -68,7 +68,7 @@
                             <h3>{{ servicio.nombre }}</h3>
                             <p>{{ servicio.descripcion ?: 'Servicio de peluquería adaptado a las necesidades de tu mascota.' }}</p>
                             <div class="home-price-meta"><span class="home-service-duration"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>{% if servicio.duracionMins %}{{ servicio.duracionMins }} min{% else %}Duración a consultar{% endif %}</span></span><div><small>desde</small><strong data-service-price data-small="{{ precioPequeno }}" data-medium="{{ precioMediano }}" data-large="{{ precioGrande }}">{{ precioPequeno }}</strong></div></div>
-                            <a href="{{ path('app_login') }}">Solicitar cita <span aria-hidden="true">→</span></a>
+                            <a href="{{ path('app_portal_cliente_reserva', {servicio: servicio.id}) }}">Solicitar cita <span aria-hidden="true">→</span></a>
                         </article>
                     {% else %}
                         <p class="home-empty-catalog">No hay servicios disponibles en este momento.</p>
@@ -81,7 +81,7 @@
             <div class="home-shell">
                 <div class="home-centered-intro">
                     <p class="home-kicker">Protocolo clínico y cariñoso</p>
-                    <h2 id="home-method-title">El Método PeluCan en 4 pasos</h2>
+                    <h2 id="home-method-title">El Método PAWS en 4 pasos</h2>
                     <p>Una experiencia adaptada al ritmo, temperamento y salud de cada perro.</p>
                 </div>
                 <div class="home-steps-grid">
@@ -90,7 +90,7 @@
                     <article class="home-step"><span class="home-step-number">03</span><span class="home-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v8m0 0 4-4m-4 4L8 7m-3 8a7 7 0 0 0 14 0"/></svg></span><h3>Secado silencioso</h3><p>Secado gradual a temperatura controlada para que esté cómodo durante todo el proceso.</p></article>
                     <article class="home-step"><span class="home-step-number">04</span><span class="home-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14 4 6 6M4 20l4.5-1L19 8.5 15.5 5 5 15.5 4 20Z"/><path d="m13 7 4 4"/></svg></span><h3>Corte y estilismo</h3><p>Terminamos con un corte cuidado, respetando su raza, su manto y su personalidad.</p></article>
                 </div>
-                <div class="home-facility-banner"><span class="home-facility-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></span><div><h3>Transparencia total: ven a ver a tu peludo</h3><p>Nuestras áreas de trabajo cuentan con cristaleras para que puedas ver cómo cuidamos de tu compañero.</p></div><a href="{{ path('app_login') }}">Descubrir PeluCan <span aria-hidden="true">→</span></a></div>
+                <div class="home-facility-banner"><span class="home-facility-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></span><div><h3>Transparencia total: ven a ver a tu peludo</h3><p>Nuestras áreas de trabajo cuentan con cristaleras para que puedas ver cómo cuidamos de tu compañero.</p></div><a href="{{ path('app_publico_servicios') }}">Descubrir PAWS <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
 
@@ -98,7 +98,7 @@
             <div class="home-shell">
                 <div class="home-reviews-heading"><div><p class="home-kicker">Experiencias felices</p><h2 id="home-reviews-title">Lo que opinan sus humanos</h2></div><span class="home-rating"><strong>4,9</strong><span aria-label="5 de 5 estrellas">★★★★★</span><small>850+ valoraciones</small></span></div>
                 <div class="home-reviews-grid">
-                    <article class="home-review"><div class="home-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Rocky tiene pánico a las tijeras por una mala experiencia. En PeluCan se tomaron el tiempo necesario para tranquilizarlo. Salió radiante y con un pelazo sedoso.”</blockquote><div class="home-review-author"><span>EM</span><div><strong>Elena Martín</strong><small>Tutora de Rocky · Golden Retriever</small></div></div></article>
+                    <article class="home-review"><div class="home-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Rocky tiene pánico a las tijeras por una mala experiencia. En PAWS se tomaron el tiempo necesario para tranquilizarlo. Salió radiante y con un pelazo sedoso.”</blockquote><div class="home-review-author"><span>EM</span><div><strong>Elena Martín</strong><small>Tutora de Rocky · Golden Retriever</small></div></div></article>
                     <article class="home-review"><div class="home-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“El corte asiático que le hacen a Coco es una obra de arte. Nunca lo había visto con el pelo tan suave y sin nudos. El trato es estupendo.”</blockquote><div class="home-review-author"><span>CS</span><div><strong>Carlos Sainz</strong><small>Tutor de Coco · Caniche Toy</small></div></div></article>
                     <article class="home-review"><div class="home-stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“El deslanado de Luna en primavera es sagrado. La dejaron preciosa y sin tirones. Llegar a casa sin bolas de pelo por el suelo no tiene precio.”</blockquote><div class="home-review-author"><span>SD</span><div><strong>Silvia Domínguez</strong><small>Tutora de Luna · Border Collie</small></div></div></article>
                 </div>
@@ -109,22 +109,14 @@
             <div class="home-shell"><div class="home-cta">
                 <span class="home-cta-kicker">Cuidado sin estrés</span>
                 <h2 id="home-cta-title">¿Listo para consentir a tu compañero como se merece?</h2>
-                <p>Accede a tu cuenta para solicitar una cita. Escoge el día, la hora y el servicio que mejor se adapte a tu mascota.</p>
-                <div class="home-cta-actions"><a class="home-button home-button--light" href="{{ path('app_login') }}">Pedir cita ahora <span aria-hidden="true">→</span></a><a class="home-button home-button--glass" href="tel:+34912345678">+34 912 345 678</a></div>
+                <p>Escoge el día, la hora y el servicio que mejor se adapte a tu mascota. PAWS revisará tu solicitud y te confirmará la reserva.</p>
+                <div class="home-cta-actions"><a class="home-button home-button--light" href="{{ path('app_portal_cliente_reserva') }}">Pedir cita ahora <span aria-hidden="true">→</span></a><a class="home-button home-button--glass" href="tel:+34912345678">+34 912 345 678</a></div>
                 <small>Sin pagos por adelantado. Pagas al recoger a tu mascota.</small>
             </div></div>
         </section>
     </main>
 
-    <footer class="home-footer" id="contacto">
-        <div class="home-shell home-footer-grid">
-            <div class="home-footer-brand"><a class="home-brand" href="{{ path('app_publico_home') }}">{{ include('publico/components/_paw.html.twig', {class: 'home-brand-mark'}) }}<span>PeluCan</span></a><p>Cuidado experto, estética canina y bienestar integral con el cariño que tu compañero merece.</p><span class="home-quality"><span aria-hidden="true">✓</span> Compromiso con su bienestar</span></div>
-            <div><h3>Servicios</h3><ul><li><a href="#servicios">Baño dermatológico y secado</a></li><li><a href="#servicios">Corte de raza y estilismo</a></li><li><a href="#servicios">Higiene de oídos</a></li><li><a href="#servicios">Corte y limado de uñas</a></li><li><a href="#servicios">Tratamientos de hidratación</a></li></ul></div>
-            <div><h3>Horario y atención</h3><ul class="home-footer-hours"><li>Lunes a viernes: 09:30-20:00</li><li>Sábados: 10:00-14:30</li><li>Domingos: cerrado</li></ul><a class="home-footer-phone" href="tel:+34912345678">+34 912 345 678</a></div>
-            <div><h3>Ubicación</h3><p>Calle Canina 42<br>28001 Madrid, España</p><h4>Comunidad</h4><div class="home-social-links"><a href="mailto:hola@pelucan.test" aria-label="Enviar correo a PeluCan">@</a><a href="tel:+34912345678" aria-label="Llamar a PeluCan">☎</a></div></div>
-        </div>
-        <div class="home-shell home-footer-bottom"><span>© 2026 PeluCan. Todos los derechos reservados.</span><div><a href="#contacto">Aviso legal</a><a href="#contacto">Privacidad</a><a href="#contacto">Términos</a></div></div>
-    </footer>
+    {{ include('publico/components/_footer.html.twig') }}
 </div>
 <script>
     document.querySelectorAll('[data-dog-size-control]').forEach((button) => {

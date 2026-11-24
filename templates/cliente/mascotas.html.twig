@@ -1,0 +1,30 @@
+{% extends 'cliente/layout.html.twig' %}
+
+{% block title %}Mis mascotas | PAWS{% endblock %}
+{% block portal_title %}Mis mascotas{% endblock %}
+{% block portal_description %}Consulta las mascotas vinculadas a tu cuenta.{% endblock %}
+
+{% block portal_content %}
+    <section aria-label="Listado de mis mascotas" class="rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-5 shadow-(--shadow-panel) sm:p-6">
+        <div class="mb-5 flex items-center justify-between gap-3"><div><h2 class="font-semibold text-(--color-text-primary)">Mis mascotas</h2><p class="mt-1 text-sm text-(--color-text-secondary)">{{ mascotas|length }} mascotas registradas</p></div></div>
+        {% if mascotas is not empty %}
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {% for mascota in mascotas %}
+                    <article class="flex min-w-0 items-center gap-4 rounded-(--radius-control) border border-(--color-border) p-4">
+                        {% if mascota.foto %}
+                            <img src="{{ asset(mascota.foto) }}" alt="Foto de {{ mascota.nombre }}" class="h-16 w-16 shrink-0 rounded-(--radius-control) object-cover">
+                        {% else %}
+                            <span class="grid h-16 w-16 shrink-0 place-items-center rounded-(--radius-control) bg-(--color-brand-soft) text-(--color-brand)" aria-hidden="true">{{ include('publico/components/_paw.html.twig', {class: 'h-8 w-8'}) }}</span>
+                        {% endif %}
+                        <div class="min-w-0"><h3 class="truncate font-semibold text-(--color-text-primary)">{{ mascota.nombre }}</h3><p class="truncate text-sm text-(--color-text-secondary)">{{ mascota.raza }}</p><p class="mt-1 text-xs text-(--color-text-muted)">{{ mascota.tamano }}{% if mascota.peso %} · {{ mascota.peso|number_format(1, ',', '.') }} kg{% endif %}</p></div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="rounded-(--radius-control) bg-(--color-surface-muted) px-5 py-10 text-center">
+                <p class="font-semibold text-(--color-text-primary)">Todavía no hay mascotas vinculadas</p>
+                <p class="mt-1 text-sm text-(--color-text-secondary)">Contacta con PAWS para que podamos añadirlas a tu cuenta.</p>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

@@ -1,0 +1,162 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Servicios y tarifas | PAWS{% endblock %}
+
+{% block stylesheets %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block body %}
+<div class="public-home public-services-page">
+    {{ include('publico/components/_navbar.html.twig') }}
+
+    <main>
+        <section class="services-intro">
+            <div class="services-shell">
+                <p class="services-badge"><span aria-hidden="true">✓</span> Tarifas transparentes y cuidado integral</p>
+                <h1>Servicios y tarifas profesionales</h1>
+                <p class="services-lead">Descubre nuestros cuidados y consulta el precio según la talla de tu perro. Cada servicio se adapta a sus necesidades y bienestar.</p>
+
+                <div class="services-size-panel">
+                    <div class="services-size-heading">
+                        <h2>{{ include('publico/components/_paw.html.twig', {class: 'services-size-paw'}) }} Selecciona la talla de tu perro</h2>
+                        <p>Precios orientativos según su tamaño</p>
+                    </div>
+                    <div class="services-size-tabs" role="group" aria-label="Talla del perro">
+                        <button class="services-size-tab is-active" data-service-size-control data-size="small" type="button" aria-pressed="true">
+                            <span>Pequeño</span><strong>≤ 10 kg</strong><small>Yorkshire, Caniche Toy</small>
+                        </button>
+                        <button class="services-size-tab" data-service-size-control data-size="medium" type="button" aria-pressed="false">
+                            <span>Mediano</span><strong>10 - 25 kg</strong><small>Cocker, Beagle</small>
+                        </button>
+                        <button class="services-size-tab" data-service-size-control data-size="large" type="button" aria-pressed="false">
+                            <span>Grande</span><strong>Más de 25 kg</strong><small>Golden, Labrador</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="services-shell services-content">
+            <section class="services-catalog" aria-labelledby="services-catalog-title">
+                <div class="services-section-heading">
+                    <div>
+                        <p class="services-kicker">Catálogo especializado</p>
+                        <h2 id="services-catalog-title">Tratamientos y cuidados</h2>
+                    </div>
+                    <p>Consulta la duración y las tarifas de cada servicio. Si no aparece una tarifa para su talla, consúltanos.</p>
+                </div>
+
+                <div class="services-card-grid">
+                    {% for item in catalogoServicios %}
+                        {% set servicio = item.servicio %}
+                        {% set precioPequeno = item.tarifas.small is not null ? (item.tarifas.small|number_format(2, ',', '.') ~ ' €') : 'Consultar' %}
+                        {% set precioMediano = item.tarifas.medium is not null ? (item.tarifas.medium|number_format(2, ',', '.') ~ ' €') : 'Consultar' %}
+                        {% set precioGrande = item.tarifas.large is not null ? (item.tarifas.large|number_format(2, ',', '.') ~ ' €') : 'Consultar' %}
+                        <article class="services-card{% if item.popular %} is-popular{% endif %}">
+                            {% if item.popular %}<span class="services-popular-label">Más solicitado</span>{% endif %}
+                            <div class="services-card-top">
+                                <span class="services-card-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 10h16l-1.5 10h-13L4 10Zm3 0a5 5 0 0 1 10 0M3 14h18"/></svg>
+                                </span>
+                                <span class="services-duration"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{% if servicio.duracionMins %}{{ servicio.duracionMins }} min{% else %}Duración a consultar{% endif %}</span>
+                            </div>
+                            <div class="services-card-copy">
+                                <h3>{{ servicio.nombre }}</h3>
+                                <p>{{ servicio.descripcion ?: 'Un cuidado pensado para el bienestar y la comodidad de tu mascota.' }}</p>
+                            </div>
+                            <div class="services-card-price">
+                                <div><small>Precio según talla</small><span>Desde</span><strong data-service-price data-small="{{ precioPequeno }}" data-medium="{{ precioMediano }}" data-large="{{ precioGrande }}">{{ precioPequeno }}</strong></div>
+                                <a href="{{ path('app_portal_cliente_reserva', {servicio: servicio.id}) }}">Reservar <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                    {% else %}
+                        <p class="services-empty">No hay servicios disponibles en este momento.</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+            {% if catalogoServicios is not empty %}
+                <section class="services-rate-section" aria-labelledby="services-rates-title">
+                    <div class="services-section-heading">
+                        <div>
+                            <p class="services-kicker">Claridad total</p>
+                            <h2 id="services-rates-title">Tarifas por talla</h2>
+                        </div>
+                        <p>Elige la talla para ver el precio en las tarjetas; aquí puedes comparar todas las tarifas de un vistazo.</p>
+                    </div>
+                    <p class="services-table-hint">Desliza la tabla para consultar todas las tarifas.</p>
+                    <div class="services-rate-table-wrap" tabindex="0" role="region" aria-label="Tarifas por talla. Desliza horizontalmente para ver todas las columnas.">
+                        <table class="services-rate-table">
+                            <thead><tr><th scope="col">Servicio</th><th scope="col">Pequeño</th><th scope="col">Mediano</th><th scope="col">Grande</th></tr></thead>
+                            <tbody>
+                                {% for item in catalogoServicios %}
+                                    <tr>
+                                        <th scope="row">{{ item.servicio.nombre }}</th>
+                                        <td>{{ item.tarifas.small is not null ? item.tarifas.small|number_format(2, ',', '.') ~ ' €' : 'Consultar' }}</td>
+                                        <td>{{ item.tarifas.medium is not null ? item.tarifas.medium|number_format(2, ',', '.') ~ ' €' : 'Consultar' }}</td>
+                                        <td>{{ item.tarifas.large is not null ? item.tarifas.large|number_format(2, ',', '.') ~ ' €' : 'Consultar' }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            {% endif %}
+
+            <section class="services-info-grid" aria-labelledby="services-info-title">
+                <div class="services-info-copy">
+                    <p class="services-kicker">Atención personalizada</p>
+                    <h2 id="services-info-title">Un cuidado a su medida</h2>
+                    <p>La talla ayuda a estimar la tarifa. Si tienes dudas sobre qué servicio elegir o necesitas consultar un precio, estaremos encantados de orientarte antes de reservar.</p>
+                    <div class="services-info-note"><span aria-hidden="true">♡</span><p><strong>Su bienestar es lo primero</strong><br>Adaptamos cada visita a las necesidades de tu compañero.</p></div>
+                </div>
+                <div class="services-faq">
+                    <details>
+                        <summary>¿Cómo se calcula el precio del servicio?<span aria-hidden="true">⌄</span></summary>
+                        <p>Las tarifas se muestran según la talla seleccionada. Si para algún tamaño no hay una tarifa publicada, ponte en contacto con nosotros para consultarla.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cuánto dura cada servicio?<span aria-hidden="true">⌄</span></summary>
+                        <p>La duración estimada aparece en la tarjeta de cada servicio. Si no se indica, puedes consultarnos al reservar.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cómo puedo reservar una cita?<span aria-hidden="true">⌄</span></summary>
+                        <p>Elige tu mascota, el servicio y la fecha que prefieres. Si no has iniciado sesión, te pediremos que accedas antes de completar la solicitud.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="services-cta" aria-labelledby="services-cta-title">
+                <div>
+                    <p class="services-kicker">Estamos aquí para ayudarte</p>
+                    <h2 id="services-cta-title">¿No sabes qué servicio elegir?</h2>
+                    <p>Solicita una fecha desde tu cuenta y el equipo de PAWS te confirmará la disponibilidad.</p>
+                </div>
+                <a class="home-button home-button--primary" href="{{ path('app_portal_cliente_reserva') }}">Reservar cita <span aria-hidden="true">→</span></a>
+            </section>
+        </div>
+    </main>
+
+    {{ include('publico/components/_footer.html.twig') }}
+</div>
+<script>
+    document.querySelectorAll('[data-service-size-control]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const size = button.dataset.size;
+
+            document.querySelectorAll('[data-service-size-control]').forEach((tab) => {
+                const isSelected = tab === button;
+                tab.classList.toggle('is-active', isSelected);
+                tab.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            document.querySelectorAll('[data-service-price]').forEach((price) => {
+                price.textContent = price.dataset[size];
+            });
+        });
+    });
+</script>
+{% endblock %}

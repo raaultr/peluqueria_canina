@@ -61,11 +61,13 @@ final class HomeControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Porque ellos también');
         self::assertSelectorTextContains('#servicios', 'Baño y secado');
-        self::assertSelectorTextContains('#home-method-title', 'El Método PeluCan en 4 pasos');
+        self::assertSelectorTextContains('#home-method-title', 'El Método PAWS en 4 pasos');
         self::assertSelectorCount(4, '.home-price-card');
         self::assertSelectorCount(1, '.home-price-card.is-popular');
         self::assertSelectorTextContains('.home-price-card.is-popular h3', 'Corte de raza');
         self::assertSelectorExists('.home-price-card [data-service-price][data-small="28,00 €"]');
+        self::assertSelectorExists('.home-hero-actions .home-button--primary[href="/cliente/citas/nueva"]');
+        self::assertSelectorExists('.home-price-card > a[href^="/cliente/citas/nueva"]');
         self::assertSelectorExists('img[src*="golden-sinfondo-transparent.png"]');
     }
 }

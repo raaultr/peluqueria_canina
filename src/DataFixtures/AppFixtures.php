@@ -294,9 +294,10 @@ final class AppFixtures extends Fixture
             $products[$name] = $product;
         }
 
-        $saleNote = 'Venta de demostración PeluCan';
+        $saleNote = 'Venta de demostración PAWS';
         $ventaRepository = $manager->getRepository(Venta::class);
-        $venta = $ventaRepository->findOneBy(['observaciones' => $saleNote]);
+        $venta = $ventaRepository->findOneBy(['observaciones' => $saleNote])
+            ?? $ventaRepository->findOneBy(['observaciones' => 'Venta de demostración PeluCan']);
 
         if (!$venta) {
             $venta = (new Venta())
@@ -307,6 +308,7 @@ final class AppFixtures extends Fixture
                 ->setTrabajador($admin);
             $manager->persist($venta);
         }
+        $venta->setObservaciones($saleNote);
 
         $ventaDetallesRepository = $manager->getRepository(VentaDetalles::class);
         foreach ([['Champú dermoprotector', 2], ['Acondicionador hidratante', 1]] as [$productName, $quantity]) {
