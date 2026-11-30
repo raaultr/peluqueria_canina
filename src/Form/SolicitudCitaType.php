@@ -30,6 +30,9 @@ final class SolicitudCitaType extends AbstractType
                 'class' => Servicio::class,
                 'choices' => $options['servicios'],
                 'choice_label' => static fn (Servicio $servicio): string => $servicio->getNombre(),
+                'choice_attr' => static fn (Servicio $servicio): array => [
+                    'data-duration-minutes' => (string) ($servicio->getDuracionMins() ?? 0),
+                ],
                 'placeholder' => 'Selecciona un servicio',
                 'data' => $options['servicioSeleccionado'],
                 'label' => 'Servicio',

@@ -15,6 +15,8 @@
         </header>
 
         <main class="w-full px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-9 2xl:px-12">
+            {% for message in app.flashes('error') %}<div role="alert" class="mb-4 rounded-(--radius-control) border border-(--color-danger) bg-(--color-danger-soft) px-4 py-3 text-sm text-(--color-danger)">{{ message }}</div>{% endfor %}
+            {% for message in app.flashes('success') %}<div role="status" class="mb-4 rounded-(--radius-control) border border-(--color-success) bg-(--color-success-soft) px-4 py-3 text-sm text-(--color-success)">{{ message }}</div>{% endfor %}
             <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div><h1 class="text-2xl font-bold text-(--color-text-primary) sm:text-3xl">Citas</h1><p class="mt-1 text-sm text-(--color-text-secondary)">Organiza las visitas y revisa su estado.</p></div>
                 <a href="{{ path('app_cita_new') }}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-(--radius-control) bg-(--button-primary-background) px-4 py-2 text-sm font-semibold text-(--button-primary-text) shadow-(--shadow-panel) transition hover:bg-(--button-primary-hover)"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Nueva cita</a>
@@ -34,7 +36,25 @@
                                     <td class="px-4 py-4 text-(--color-text-secondary)">{{ cita.mascota.cliente ? (cita.mascota.cliente.nombre ~ ' ' ~ cita.mascota.cliente.apellido)|trim : '—' }}</td>
                                     <td class="px-4 py-4 text-(--color-text-secondary)">{{ cita.trabajador ? (cita.trabajador.nombre ~ ' ' ~ cita.trabajador.apellido)|trim : 'Sin asignar' }}</td>
                                     <td class="px-4 py-4"><span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold {% if estado in ['confirmada', 'realizada'] %}bg-(--color-success-soft) text-(--color-success){% elseif estado == 'cancelada' %}bg-(--color-danger-soft) text-(--color-danger){% else %}bg-(--color-warning-soft) text-(--color-warning){% endif %}">{{ cita.estado }}</span></td>
-                                    <td class="px-5 py-3"><div class="flex justify-end"><a href="{{ path('app_cita_edit', {id: cita.id}) }}" aria-label="Editar cita de {{ cita.mascota.nombre }}" title="Editar cita" class="grid h-9 w-9 place-items-center rounded-(--radius-control) bg-(--color-warning-soft) text-(--color-warning) transition hover:bg-(--color-warning) hover:text-white"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></a></div></td>
+                                    <td class="px-5 py-3">
+                                        <div class="flex flex-wrap justify-end gap-2">
+                                            {% if cita.estado == 'Pendiente' %}
+                                                <form method="post" action="{{ path('app_cita_estado', {id: cita.id}) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('cita_estado_' ~ cita.id) }}">
+                                                    <input type="hidden" name="estado" value="Confirmada">
+                                                    <button type="submit" class="min-h-9 rounded-(--radius-control) bg-(--color-success-soft) px-3 text-xs font-semibold text-(--color-success) transition hover:opacity-80">Confirmar</button>
+                                                </form>
+                                            {% endif %}
+                                            {% if cita.estado in ['Pendiente', 'Confirmada'] %}
+                                                <form method="post" action="{{ path('app_cita_estado', {id: cita.id}) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('cita_estado_' ~ cita.id) }}">
+                                                    <input type="hidden" name="estado" value="Cancelada">
+                                                    <button type="submit" class="min-h-9 rounded-(--radius-control) bg-(--color-danger-soft) px-3 text-xs font-semibold text-(--color-danger) transition hover:opacity-80">Cancelar</button>
+                                                </form>
+                                            {% endif %}
+                                            <a href="{{ path('app_cita_edit', {id: cita.id}) }}" aria-label="Editar cita de {{ cita.mascota.nombre }}" title="Editar cita" class="grid h-9 w-9 place-items-center rounded-(--radius-control) bg-(--color-warning-soft) text-(--color-warning) transition hover:bg-(--color-warning) hover:text-white"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></a>
+                                        </div>
+                                    </td>
                                 </tr>
                             {% else %}
                                 <tr><td colspan="6" class="px-5 py-12 text-center text-sm text-(--color-text-secondary)">Todavía no hay citas registradas.</td></tr>

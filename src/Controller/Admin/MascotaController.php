@@ -7,8 +7,10 @@ use App\Form\MascotaType;
 use App\Repository\CitaRepository;
 use App\Repository\MascotaRepository;
 use App\Repository\UserRepository;
+use App\Service\MascotaImageStorage;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -28,8 +30,13 @@ final class MascotaController extends AbstractController
     }
 
     #[Route('/new', name: 'app_mascota_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $entityManager, MascotaRepository $mascotaRepository, UserRepository $userRepository): Response
-    {
+    public function new(
+        Request $request,
+        EntityManagerInterface $entityManager,
+        MascotaRepository $mascotaRepository,
+        UserRepository $userRepository,
+        MascotaImageStorage $imageStorage,
+    ): Response {
         $mascotum = new Mascota();
         $cliente = $userRepository->find($request->query->getInt('clienteId'));
         if ($cliente && in_array('ROLE_CLIENTE', $cliente->getRoles(), true)) {
@@ -39,6 +46,11 @@ final class MascotaController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $foto = $form->get('foto')->getData();
+            if ($foto instanceof UploadedFile) {
+                $mascotum->setFoto($imageStorage->storeWebp($foto));
+            }
+
             $mascotum->setCreatedAt(new \DateTimeImmutable());
             $entityManager->persist($mascotum);
             $entityManager->flush();
@@ -68,14 +80,29 @@ final class MascotaController extends AbstractController
     }
 
     #[Route('/{id}/edit', name: 'app_mascota_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request, Mascota $mascotum, EntityManagerInterface $entityManager, MascotaRepository $mascotaRepository): Response
-    {
+    public function edit(
+        Request $request,
+        Mascota $mascotum,
+        EntityManagerInterface $entityManager,
+        MascotaRepository $mascotaRepository,
+        MascotaImageStorage $imageStorage,
+    ): Response {
         $form = $this->createForm(MascotaType::class, $mascotum);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $foto = $form->get('foto')->getData();
+            $fotoAnterior = $mascotum->getFoto();
+            if ($foto instanceof UploadedFile) {
+                $mascotum->setFoto($imageStorage->storeWebp($foto));
+            }
+
             $mascotum->setUpdatedAt(new \DateTime());
             $entityManager->flush();
+
+            if ($foto instanceof UploadedFile) {
+                $imageStorage->remove($fotoAnterior);
+            }
 
             return $this->redirectToRoute('app_mascota_index', [], Response::HTTP_SEE_OTHER);
         }

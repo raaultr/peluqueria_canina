@@ -12,9 +12,11 @@ use App\Repository\CitaRepository;
 use App\Repository\MascotaRepository;
 use App\Repository\ServicioRepository;
 use App\Repository\ServicioTarifaRepository;
+use App\Service\DisponibilidadCitas;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -47,6 +49,7 @@ final class PortalController extends AbstractController
     public function book(
         Request $request,
         EntityManagerInterface $entityManager,
+        DisponibilidadCitas $disponibilidadCitas,
         MascotaRepository $mascotaRepository,
         ServicioRepository $servicioRepository,
         ServicioTarifaRepository $tarifaRepository,
@@ -96,13 +99,25 @@ final class PortalController extends AbstractController
                     ->setDuracionAplicada($servicio->getDuracionMins());
                 $cita->addCitaServicio($citaServicio);
 
-                $entityManager->persist($cita);
-                $entityManager->persist($citaServicio);
-                $entityManager->flush();
+                $reservada = $disponibilidadCitas->ejecutarConBloqueo(function () use ($disponibilidadCitas, $inicio, $fin, $entityManager, $cita, $citaServicio): bool {
+                    if ($disponibilidadCitas->hayConflicto($inicio, $fin)) {
+                        return false;
+                    }
 
-                $this->addFlash('success', 'Tu solicitud de cita se ha enviado. El equipo de PAWS revisará la fecha y te confirmará la reserva.');
+                    $entityManager->persist($cita);
+                    $entityManager->persist($citaServicio);
+                    $entityManager->flush();
 
-                return $this->redirectToRoute('app_portal_cliente_citas', [], Response::HTTP_SEE_OTHER);
+                    return true;
+                });
+
+                if (!$reservada) {
+                    $form->get('inicio')->addError(new FormError('Ese horario está ocupado. Elige otra fecha u hora; las citas pendientes y confirmadas reservan su intervalo completo.'));
+                } else {
+                    $this->addFlash('success', 'Tu solicitud de cita se ha enviado. El equipo de PAWS revisará la fecha y te confirmará la reserva.');
+
+                    return $this->redirectToRoute('app_portal_cliente_citas', [], Response::HTTP_SEE_OTHER);
+                }
             }
         }
 
@@ -112,6 +127,32 @@ final class PortalController extends AbstractController
             'tieneMascotas' => $mascotas !== [],
             'tieneServicios' => $servicios !== [],
         ]);
+    }
+
+    #[Route('/citas/disponibilidad', name: 'app_portal_cliente_disponibilidad', methods: ['GET'])]
+    public function availability(Request $request, DisponibilidadCitas $disponibilidadCitas): JsonResponse
+    {
+        $fecha = $request->query->get('fecha');
+        if (!is_string($fecha) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $fecha)) {
+            return new JsonResponse(['error' => 'Indica una fecha válida.'], Response::HTTP_BAD_REQUEST);
+        }
+
+        $dia = \DateTimeImmutable::createFromFormat('!Y-m-d', $fecha);
+        if (!$dia || $dia->format('Y-m-d') !== $fecha) {
+            return new JsonResponse(['error' => 'Indica una fecha válida.'], Response::HTTP_BAD_REQUEST);
+        }
+
+        $citas = $disponibilidadCitas->obtenerCitasOcupadasDelDia($dia);
+
+        $response = new JsonResponse([
+            'citas' => array_map(static fn (Cita $cita): array => [
+                'inicio' => $cita->getInicio()?->format('Y-m-d\TH:i'),
+                'fin' => $cita->getFin()?->format('Y-m-d\TH:i'),
+            ], $citas),
+        ]);
+        $response->headers->set('Cache-Control', 'no-store');
+
+        return $response;
     }
 
     #[Route('/mascotas', name: 'app_portal_cliente_mascotas', methods: ['GET'])]

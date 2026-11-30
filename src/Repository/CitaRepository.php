@@ -51,6 +51,46 @@ class CitaRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function findConflictingAppointment(\DateTimeInterface $inicio, \DateTimeInterface $fin, ?Cita $excluding = null): ?Cita
+    {
+        $queryBuilder = $this->createQueryBuilder('cita')
+            ->andWhere('cita.estado IN (:estados)')
+            ->andWhere('cita.inicio < :fin')
+            ->andWhere('cita.fin > :inicio')
+            ->setParameter('estados', ['Pendiente', 'Confirmada'])
+            ->setParameter('inicio', $inicio)
+            ->setParameter('fin', $fin);
+
+        if ($excluding !== null) {
+            $queryBuilder
+                ->andWhere('cita != :excluding')
+                ->setParameter('excluding', $excluding);
+        }
+
+        return $queryBuilder
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+    /** @return Cita[] */
+    public function findBusyAppointmentsForDay(\DateTimeImmutable $day): array
+    {
+        $dayStart = $day->setTime(0, 0);
+        $nextDay = $dayStart->modify('+1 day');
+
+        return $this->createQueryBuilder('cita')
+            ->andWhere('cita.estado IN (:estados)')
+            ->andWhere('cita.inicio < :nextDay')
+            ->andWhere('cita.fin > :dayStart')
+            ->setParameter('estados', ['Pendiente', 'Confirmada'])
+            ->setParameter('dayStart', $dayStart)
+            ->setParameter('nextDay', $nextDay)
+            ->orderBy('cita.inicio', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Cita[] Returns an array of Cita objects
 //     */
