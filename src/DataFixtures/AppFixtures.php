@@ -25,7 +25,7 @@ final class AppFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $userRepository = $manager->getRepository(User::class);
-        $adminEmail = 'admin.demo@pelucan.test';
+        $adminEmail = 'raul@gmail.com';
         $admin = $userRepository->findOneBy(['email' => $adminEmail]);
 
         if (!$admin) {
@@ -34,12 +34,12 @@ final class AppFixtures extends Fixture
         }
 
         $clientData = [
-            ['Ana', 'Torres', 'ana.torres@pelucan.test'],
-            ['Carlos', 'Ruiz', 'carlos.ruiz@pelucan.test'],
-            ['Sofia', 'Ramirez', 'sofia.ramirez@pelucan.test'],
-            ['Diego', 'Mendoza', 'diego.mendoza@pelucan.test'],
-            ['Valentina', 'Cruz', 'valentina.cruz@pelucan.test'],
-            ['Lucia', 'Fernandez', 'lucia.fernandez@pelucan.test'],
+            ['Ana', 'Torres', 'ana.torres@paws.test'],
+            ['Carlos', 'Ruiz', 'carlos.ruiz@paws.test'],
+            ['Sofia', 'Ramirez', 'sofia.ramirez@paws.test'],
+            ['Diego', 'Mendoza', 'diego.mendoza@paws.test'],
+            ['Valentina', 'Cruz', 'valentina.cruz@paws.test'],
+            ['Lucia', 'Fernandez', 'lucia.fernandez@paws.test'],
         ];
         $clients = [];
 
@@ -55,9 +55,9 @@ final class AppFixtures extends Fixture
         }
 
         $employeeData = [
-            ['Carmen', 'Vega', 'carmen.vega@pelucan.test', '600000010'],
-            ['Mateo', 'Rios', 'mateo.rios@pelucan.test', '600000011'],
-            ['Lucia', 'Martin', 'lucia.martin@pelucan.test', '600000012'],
+            ['Carmen', 'Vega', 'carmen.vega@paws.test', '600000010'],
+            ['Mateo', 'Rios', 'mateo.rios@paws.test', '600000011'],
+            ['Lucia', 'Martin', 'lucia.martin@paws.test', '600000012'],
         ];
         $employees = [];
 
@@ -73,18 +73,18 @@ final class AppFixtures extends Fixture
         }
 
         $petData = [
-            ['Luna', 'Golden Retriever', 'Hembra', '2021-06-14', 28.4, 'Grande', 'ana.torres@pelucan.test'],
-            ['Max', 'Bulldog Frances', 'Macho', '2022-10-04', 12.6, 'Mediano', 'ana.torres@pelucan.test'],
-            ['Nala', 'Caniche Toy', 'Hembra', '2023-02-11', 4.1, 'Pequeño', 'carlos.ruiz@pelucan.test'],
-            ['Rocky', 'Border Collie', 'Macho', '2020-08-19', 21.3, 'Grande', 'carlos.ruiz@pelucan.test'],
-            ['Bella', 'Cocker Spaniel', 'Hembra', '2019-12-02', 13.0, 'Mediano', 'sofia.ramirez@pelucan.test'],
-            ['Toby', 'Cocker Spaniel', 'Macho', '2023-04-22', 6.8, 'Mediano', 'sofia.ramirez@pelucan.test'],
-            ['Kira', 'Labrador Retriever', 'Hembra', '2022-01-30', 25.7, 'Grande', 'diego.mendoza@pelucan.test'],
-            ['Bruno', 'Beagle', 'Macho', '2021-09-07', 14.8, 'Mediano', 'diego.mendoza@pelucan.test'],
-            ['Coco', 'Chihuahua', 'Hembra', '2024-03-16', 2.4, 'Pequeño', 'valentina.cruz@pelucan.test'],
-            ['Simba', 'Persa', 'Macho', '2020-11-25', 5.6, 'Pequeño', 'valentina.cruz@pelucan.test'],
-            ['Thor', 'Pastor Aleman', 'Macho', '2019-05-09', 34.0, 'Grande', 'lucia.fernandez@pelucan.test'],
-            ['Lola', 'Caniche Toy', 'Hembra', '2024-07-03', 3.2, 'Pequeño', 'lucia.fernandez@pelucan.test'],
+            ['Luna', 'Golden Retriever', 'Hembra', '2021-06-14', 28.4, 'Grande', 'ana.torres@paws.test'],
+            ['Max', 'Bulldog Frances', 'Macho', '2022-10-04', 12.6, 'Mediano', 'ana.torres@paws.test'],
+            ['Nala', 'Caniche Toy', 'Hembra', '2023-02-11', 4.1, 'Pequeño', 'carlos.ruiz@paws.test'],
+            ['Rocky', 'Border Collie', 'Macho', '2020-08-19', 21.3, 'Grande', 'carlos.ruiz@paws.test'],
+            ['Bella', 'Cocker Spaniel', 'Hembra', '2019-12-02', 13.0, 'Mediano', 'sofia.ramirez@paws.test'],
+            ['Toby', 'Cocker Spaniel', 'Macho', '2023-04-22', 6.8, 'Mediano', 'sofia.ramirez@paws.test'],
+            ['Kira', 'Labrador Retriever', 'Hembra', '2022-01-30', 25.7, 'Grande', 'diego.mendoza@paws.test'],
+            ['Bruno', 'Beagle', 'Macho', '2021-09-07', 14.8, 'Mediano', 'diego.mendoza@paws.test'],
+            ['Coco', 'Chihuahua', 'Hembra', '2024-03-16', 2.4, 'Pequeño', 'valentina.cruz@paws.test'],
+            ['Simba', 'Persa', 'Macho', '2020-11-25', 5.6, 'Pequeño', 'valentina.cruz@paws.test'],
+            ['Thor', 'Pastor Aleman', 'Macho', '2019-05-09', 34.0, 'Grande', 'lucia.fernandez@paws.test'],
+            ['Lola', 'Caniche Toy', 'Hembra', '2024-07-03', 3.2, 'Pequeño', 'lucia.fernandez@paws.test'],
         ];
         $mascotaRepository = $manager->getRepository(Mascota::class);
         $mascotas = [];
@@ -215,9 +215,9 @@ final class AppFixtures extends Fixture
         }
 
         $employeeAppointmentData = [
-            ['Rocky', '2026-11-08 10:00', '2026-11-08 10:45', 'Confirmada', 'Corte higiénico', 'carmen.vega@pelucan.test'],
-            ['Bruno', '2026-11-09 12:00', '2026-11-09 13:15', 'Pendiente', 'Corte de raza', 'mateo.rios@pelucan.test'],
-            ['Lola', '2026-11-10 09:30', '2026-11-10 10:20', 'Confirmada', 'Deslanado', 'lucia.martin@pelucan.test'],
+            ['Rocky', '2026-11-08 10:00', '2026-11-08 10:45', 'Confirmada', 'Corte higiénico', 'carmen.vega@paws.test'],
+            ['Bruno', '2026-11-09 12:00', '2026-11-09 13:15', 'Pendiente', 'Corte de raza', 'mateo.rios@paws.test'],
+            ['Lola', '2026-11-10 09:30', '2026-11-10 10:20', 'Confirmada', 'Deslanado', 'lucia.martin@paws.test'],
         ];
 
         foreach ($employeeAppointmentData as [$petName, $start, $end, $status, $serviceName, $employeeEmail]) {
@@ -304,7 +304,7 @@ final class AppFixtures extends Fixture
                 ->setMetodoPago('Tarjeta')
                 ->setEstado('Completada')
                 ->setObservaciones($saleNote)
-                ->setCliente($clients['ana.torres@pelucan.test'])
+                ->setCliente($clients['ana.torres@paws.test'])
                 ->setTrabajador($admin);
             $manager->persist($venta);
         }
@@ -340,7 +340,7 @@ final class AppFixtures extends Fixture
             ->setCreatedAt(new \DateTimeImmutable())
             ->setRoles($roles);
 
-        $user->setPassword($this->passwordHasher->hashPassword($user, 'PeluCanDemo2026!'));
+        $user->setPassword($this->passwordHasher->hashPassword($user, '111111'));
 
         return $user;
     }

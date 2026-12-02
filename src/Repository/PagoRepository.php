@@ -16,6 +16,37 @@ class PagoRepository extends ServiceEntityRepository
         parent::__construct($registry, Pago::class);
     }
 
+    public function sumCompletedBetween(\DateTimeInterface $start, \DateTimeInterface $end): string
+    {
+        $total = $this->createQueryBuilder('pago')
+            ->select('SUM(pago.importe)')
+            ->andWhere('pago.estado = :completed')
+            ->andWhere('pago.createdAt >= :start')
+            ->andWhere('pago.createdAt < :end')
+            ->setParameter('completed', 'Completado')
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return (string) ($total ?? '0.00');
+    }
+
+    /** @return Pago[] */
+    public function findCompletedBetween(\DateTimeInterface $start, \DateTimeInterface $end): array
+    {
+        return $this->createQueryBuilder('pago')
+            ->andWhere('pago.estado = :completed')
+            ->andWhere('pago.createdAt >= :start')
+            ->andWhere('pago.createdAt < :end')
+            ->setParameter('completed', 'Completado')
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->orderBy('pago.createdAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Pago[] Returns an array of Pago objects
 //     */

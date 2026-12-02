@@ -7,51 +7,168 @@
 
     <div class="min-h-screen md:pl-64">
         {% set display_name = (app.user.nombre ~ ' ' ~ app.user.apellido)|trim %}
-        {% set user_role = 'ROLE_ADMIN' in app.user.roles ? 'Administrador' : ('ROLE_EMPLEADO' in app.user.roles ? 'Empleado' : 'Cliente') %}
         <header class="flex h-16 items-center justify-end border-b border-(--color-border) bg-(--color-surface) px-4 sm:px-5 md:px-8">
             <div class="hidden items-center gap-3 md:flex">
                 <span class="text-right">
                     <span class="block text-sm font-semibold text-(--color-text-primary)">{{ display_name }}</span>
-                    <span class="block text-xs text-(--color-text-secondary)">{{ user_role }}</span>
+                    <span class="block text-xs text-(--color-text-secondary)">Administrador</span>
                 </span>
                 <span class="flex h-10 w-10 items-center justify-center rounded-full bg-(--color-brand-soft) text-sm font-bold text-(--color-brand)" role="img" aria-label="Avatar de {{ display_name }}">{{ display_name|slice(0, 1)|upper }}</span>
             </div>
         </header>
-        <main class="mx-auto max-w-7xl px-4 py-6 sm:px-5 sm:py-8 md:px-8 md:py-10">
-            <div class="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+
+        <main class="w-full px-4 py-6 sm:px-6 sm:py-8 md:px-8 md:py-9 2xl:px-12">
+            <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
                 <div>
-                    <p class="mb-2 text-sm font-medium text-(--color-brand)">{{ 'now'|date('d/m/Y') }}</p>
-                    <h1 class="text-3xl font-bold tracking-tight text-(--color-text-primary)">Inicio</h1>
-                    <p class="mt-2 text-sm text-(--color-text-secondary)">Bienvenido a la gestión de PAWS.</p>
+                    <p class="mb-1 text-sm font-medium text-(--color-brand)">{{ 'now'|date('d/m/Y') }}</p>
+                    <h1 class="text-2xl font-bold tracking-tight text-(--color-text-primary) sm:text-3xl">Panel de control</h1>
+                    <p class="mt-1 text-sm text-(--color-text-secondary)">Resumen de la actividad de tu peluquería.</p>
                 </div>
+                <a href="{{ path('app_cita_new') }}" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-(--radius-control) bg-(--button-primary-background) px-4 py-2 text-sm font-semibold text-(--button-primary-text) shadow-(--shadow-panel) transition hover:bg-(--button-primary-hover)">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    Nueva cita
+                </a>
             </div>
 
-            <section aria-labelledby="accesos-title">
-                <h2 id="accesos-title" class="mb-4 text-lg font-semibold text-(--color-text-primary)">Accesos principales</h2>
-                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <a href="#" class="group rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-5 shadow-(--shadow-panel) transition hover:border-(--focus-ring) hover:shadow-md">
-                        <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-(--radius-control) bg-(--color-brand-soft) text-(--color-brand)">
-                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 20a7 7 0 0 1 14 0"/></svg>
+            <section aria-label="Indicadores del negocio" class="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                <a href="{{ path('app_cita_index') }}" class="flex min-h-24 items-center justify-between gap-3 rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-4 shadow-(--shadow-panel) transition hover:border-(--focus-ring)">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-(--radius-control) bg-(--color-brand-soft) text-(--color-brand)">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m4 5-2 2-1-1"/></svg>
                         </span>
-                        <span class="block font-semibold text-(--color-text-primary) group-hover:text-(--color-brand-hover)">Clientes</span>
-                        <span class="mt-1 block text-sm text-(--color-text-secondary)">Consulta la información de tus clientes.</span>
-                    </a>
-                    <a href="#" class="group rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-5 shadow-(--shadow-panel) transition hover:border-(--focus-ring) hover:shadow-md">
-                        <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-(--radius-control) bg-(--color-success-soft) text-(--color-success)">
-                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 13c-2.8-2.6-6.5-1-6.5 2.4 0 2.4 2 4.6 4.2 4.6 1 0 1.7-.5 2.3-1.2.6.7 1.3 1.2 2.3 1.2 2.2 0 4.2-2.2 4.2-4.6 0-3.4-3.7-5-6.5-2.4Z"/><circle cx="6" cy="7" r="1.5"/><circle cx="10" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="19" cy="8" r="1.5"/></svg>
+                        <span><span class="block text-sm font-medium text-(--color-text-secondary)">Citas de hoy</span><span class="mt-1 block text-2xl font-bold text-(--color-text-primary)">{{ appointmentsToday }}</span></span>
+                    </div>
+                    <span class="text-xs font-medium text-(--color-brand)">Ver agenda →</span>
+                </a>
+
+                <a href="{{ path('app_mascota_index') }}" class="flex min-h-24 items-center justify-between gap-3 rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-4 shadow-(--shadow-panel) transition hover:border-(--focus-ring)">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-(--radius-control) bg-(--color-success-soft) text-(--color-success)">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12 13c-2.8-2.6-6.5-1-6.5 2.4 0 2.4 2 4.6 4.2 4.6 1 0 1.7-.5 2.3-1.2.6.7 1.3 1.2 2.3 1.2 2.2 0 4.2-2.2 4.2-4.6 0-3.4-3.7-5-6.5-2.4Z"/><circle cx="6" cy="7" r="1.5"/><circle cx="10" cy="5" r="1.5"/><circle cx="15" cy="5" r="1.5"/><circle cx="19" cy="8" r="1.5"/></svg>
                         </span>
-                        <span class="block font-semibold text-(--color-text-primary) group-hover:text-(--color-brand-hover)">Mascotas</span>
-                        <span class="mt-1 block text-sm text-(--color-text-secondary)">Accede a las fichas de las mascotas.</span>
-                    </a>
-                    <a href="#" class="group rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-5 shadow-(--shadow-panel) transition hover:border-(--focus-ring) hover:shadow-md sm:col-span-2 lg:col-span-1">
-                        <span class="mb-4 flex h-11 w-11 items-center justify-center rounded-(--radius-control) bg-(--color-danger-soft) text-(--color-danger)">
-                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="16" rx="2"/><path stroke-linecap="round" d="M8 3v4m8-4v4M4 10h16"/></svg>
+                        <span><span class="block text-sm font-medium text-(--color-text-secondary)">Mascotas registradas</span><span class="mt-1 block text-2xl font-bold text-(--color-text-primary)">{{ petCount }}</span></span>
+                    </div>
+                    <span class="text-xs font-medium text-(--color-brand)">Ver mascotas →</span>
+                </a>
+
+                <article class="flex min-h-24 items-center gap-3 rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-4 shadow-(--shadow-panel)">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-(--radius-control) bg-(--color-warning-soft) text-(--color-warning)">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M15 8.5c-.7-.7-1.7-1-3-1-1.5 0-2.5.8-2.5 2 0 3 5.5 1.5 5.5 5 0 1.3-1.2 2.2-3 2.2-1.3 0-2.5-.4-3.2-1.2M12 5.5v13"/></svg>
+                    </span>
+                    <span><span class="block text-sm font-medium text-(--color-text-secondary)">Ingresos del mes</span><span class="mt-1 block text-2xl font-bold text-(--color-text-primary)">{{ monthlyRevenue|number_format(2, ',', '.') }} €</span></span>
+                </article>
+
+                <a href="{{ path('app_servicio_index') }}" class="flex min-h-24 items-center justify-between gap-3 rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-4 shadow-(--shadow-panel) transition hover:border-(--focus-ring)">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-(--radius-control) bg-(--color-danger-soft) text-(--color-danger)">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m14 6 4-4 4 4-4 4m-8 8-4 4-4-4 4-4m1-7 10 10M5 19 19 5"/></svg>
                         </span>
-                        <span class="block font-semibold text-(--color-text-primary) group-hover:text-(--color-brand-hover)">Citas</span>
-                        <span class="mt-1 block text-sm text-(--color-text-secondary)">Organiza la agenda de la peluquería.</span>
-                    </a>
-                </div>
+                        <span><span class="block text-sm font-medium text-(--color-text-secondary)">Servicios activos</span><span class="mt-1 block text-2xl font-bold text-(--color-text-primary)">{{ activeServices }}</span></span>
+                    </div>
+                    <span class="text-xs font-medium text-(--color-brand)">Ver servicios →</span>
+                </a>
             </section>
-    </main>
+
+            <div class="grid gap-4 lg:grid-cols-3">
+                <section aria-labelledby="ingresos-title" class="rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-4 shadow-(--shadow-panel) sm:p-5 lg:col-span-2">
+                    <div class="mb-4 flex items-center justify-between gap-3">
+                        <div>
+                            <h2 id="ingresos-title" class="font-semibold text-(--color-text-primary)">Ingresos recientes</h2>
+                            <p class="mt-1 text-xs text-(--color-text-secondary)">Pagos completados · últimos 7 días</p>
+                        </div>
+                        <span class="rounded-full bg-(--color-brand-soft) px-3 py-1 text-xs font-medium text-(--color-brand)">7 días</span>
+                    </div>
+                    <div class="grid h-44 grid-cols-7 items-end gap-2 border-b border-(--color-border) px-1 sm:gap-4">
+                        {% for day in revenueSeries %}
+                            <div class="flex h-full flex-col items-center justify-end gap-2">
+                                <span class="text-[10px] font-medium text-(--color-text-secondary) sm:text-xs">{{ day.total|number_format(0, ',', '.') }} €</span>
+                                <div class="flex h-[72%] w-full items-end justify-center">
+                                    <span class="w-full max-w-8 rounded-t-md bg-(--color-brand) transition hover:bg-(--color-brand-hover)" style="height: {{ day.percentage }}%" title="{{ day.total|number_format(2, ',', '.') }} €"></span>
+                                </div>
+                                <span class="pb-2 text-[10px] text-(--color-text-secondary) sm:text-xs">{{ day.label }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <p class="mt-3 text-xs text-(--color-text-muted)">Los ingresos se calculan a partir de pagos marcados como completados.</p>
+                </section>
+
+                <section aria-labelledby="servicios-populares-title" class="rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-4 shadow-(--shadow-panel) sm:p-5">
+                    <div class="mb-3 flex items-center justify-between gap-2">
+                        <h2 id="servicios-populares-title" class="font-semibold text-(--color-text-primary)">Servicios más solicitados</h2>
+                        <a href="{{ path('app_servicio_index') }}" class="text-xs font-semibold text-(--color-brand) hover:underline">Ver todos</a>
+                    </div>
+                    <div class="divide-y divide-(--color-border)">
+                        {% for row in popularServices %}
+                            {% set servicio = row[0] %}
+                            <div class="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1">
+                                <div class="min-w-0">
+                                    <p class="truncate text-sm font-semibold text-(--color-text-primary)">{{ servicio.nombre }}</p>
+                                    <p class="mt-0.5 text-xs text-(--color-text-secondary)">{{ servicio.duracionMins }} min · {{ row.requestCount }} citas</p>
+                                </div>
+                                <span class="grid h-9 w-9 shrink-0 place-items-center rounded-(--radius-control) bg-(--color-brand-soft) text-(--color-brand)">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m14 6 4-4 4 4-4 4m-8 8-4 4-4-4 4-4m1-7 10 10"/></svg>
+                                </span>
+                            </div>
+                        {% else %}
+                            <p class="py-8 text-center text-sm text-(--color-text-secondary)">Todavía no hay servicios activos.</p>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+
+            <div class="mt-4 grid gap-4 lg:grid-cols-3">
+                <section aria-labelledby="tamano-title" class="rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-4 shadow-(--shadow-panel) sm:p-5">
+                    <h2 id="tamano-title" class="font-semibold text-(--color-text-primary)">Mascotas por tamaño</h2>
+                    <p class="mt-1 text-xs text-(--color-text-secondary)">Distribución de las fichas registradas</p>
+                    {% set sizeTotal = sizeDistribution|reduce((total, size) => total + size.count, 0) %}
+                    <div class="mt-5 space-y-4">
+                        {% for size in sizeDistribution %}
+                            <div>
+                                <div class="mb-1.5 flex items-center justify-between text-sm">
+                                    <span class="font-medium text-(--color-text-primary)">{{ size.name }}</span>
+                                    <span class="text-(--color-text-secondary)">{{ size.count }}</span>
+                                </div>
+                                <div class="h-2.5 overflow-hidden rounded-full bg-(--color-surface-muted)">
+                                    <div class="h-full rounded-full {% if loop.index == 1 %}bg-blue-300{% elseif loop.index == 2 %}bg-blue-500{% else %}bg-indigo-400{% endif %}" style="width: {{ sizeTotal > 0 ? (size.count / sizeTotal * 100)|round : 0 }}%"></div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <p class="mt-5 border-t border-(--color-border) pt-3 text-sm font-semibold text-(--color-text-primary)">Total <span class="float-right">{{ sizeTotal }} mascotas</span></p>
+                </section>
+
+                <section aria-labelledby="proximas-citas-title" class="rounded-(--radius-panel) border border-(--color-border) bg-(--color-surface) p-4 shadow-(--shadow-panel) sm:p-5 lg:col-span-2">
+                    <div class="mb-3 flex items-center justify-between gap-2">
+                        <div>
+                            <h2 id="proximas-citas-title" class="font-semibold text-(--color-text-primary)">Próximas citas</h2>
+                            <p class="mt-1 text-xs text-(--color-text-secondary)">Pendientes y confirmadas · próximos 7 días</p>
+                        </div>
+                        <a href="{{ path('app_cita_index') }}" class="text-xs font-semibold text-(--color-brand) hover:underline">Ver agenda</a>
+                    </div>
+                    <div class="divide-y divide-(--color-border)">
+                        {% for cita in upcomingAppointments %}
+                            <a href="{{ path('app_cita_index') }}" class="flex flex-col gap-2 py-3 first:pt-1 sm:flex-row sm:items-center sm:justify-between">
+                                <div class="flex min-w-0 items-center gap-3">
+                                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-(--radius-control) bg-(--color-brand-soft) text-xs font-bold leading-tight text-(--color-brand)">{{ cita.inicio|date('d') }}<br>{{ cita.inicio|date('m') }}</span>
+                                    <span class="min-w-0">
+                                        <span class="block truncate text-sm font-semibold text-(--color-text-primary)">{{ cita.mascota.nombre }} <span class="font-normal text-(--color-text-secondary)">· {{ cita.mascota.cliente.nombre }} {{ cita.mascota.cliente.apellido }}</span></span>
+                                        <span class="mt-0.5 block text-xs text-(--color-text-secondary)">{{ cita.inicio|date('H:i') }} · {{ cita.estado }}</span>
+                                    </span>
+                                </div>
+                                <span class="shrink-0 text-xs font-medium text-(--color-brand)">{{ cita.fin ? cita.inicio.diff(cita.fin).format('%h h %i min') : '' }}</span>
+                            </a>
+                        {% else %}
+                            <div class="flex min-h-32 flex-col items-center justify-center py-6 text-center">
+                                <span class="mb-2 grid h-10 w-10 place-items-center rounded-full bg-(--color-surface-muted) text-(--color-text-muted)">
+                                    <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                                </span>
+                                <p class="text-sm font-medium text-(--color-text-primary)">No hay citas próximas</p>
+                                <p class="mt-1 text-xs text-(--color-text-secondary)">Cuando se agenden nuevas citas, aparecerán aquí.</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+        </main>
     </div>
 {% endblock %}

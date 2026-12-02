@@ -16,6 +16,17 @@ class MascotaRepository extends ServiceEntityRepository
         parent::__construct($registry, Mascota::class);
     }
 
+    /** @return list<array{tamano: string, mascotaCount: int|string}> */
+    public function getSizeDistribution(): array
+    {
+        return $this->createQueryBuilder('mascota')
+            ->select('mascota.tamano AS tamano')
+            ->addSelect('COUNT(mascota.id) AS mascotaCount')
+            ->groupBy('mascota.tamano')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Mascota[] Returns an array of Mascota objects
 //     */

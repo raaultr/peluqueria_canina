@@ -91,6 +91,40 @@ class CitaRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function countBetween(\DateTimeInterface $start, \DateTimeInterface $end): int
+    {
+        return (int) $this->createQueryBuilder('cita')
+            ->select('COUNT(cita.id)')
+            ->andWhere('cita.inicio >= :start')
+            ->andWhere('cita.inicio < :end')
+            ->andWhere('cita.estado != :cancelled')
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->setParameter('cancelled', 'Cancelada')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /** @return Cita[] */
+    public function findUpcomingForDashboard(\DateTimeInterface $start, \DateTimeInterface $end, int $limit = 6): array
+    {
+        return $this->createQueryBuilder('cita')
+            ->innerJoin('cita.mascota', 'mascota')
+            ->addSelect('mascota')
+            ->innerJoin('mascota.cliente', 'cliente')
+            ->addSelect('cliente')
+            ->andWhere('cita.inicio >= :start')
+            ->andWhere('cita.inicio < :end')
+            ->andWhere('cita.estado IN (:states)')
+            ->setParameter('start', $start)
+            ->setParameter('end', $end)
+            ->setParameter('states', ['Pendiente', 'Confirmada'])
+            ->orderBy('cita.inicio', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Cita[] Returns an array of Cita objects
 //     */
